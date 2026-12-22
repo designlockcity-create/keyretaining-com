@@ -22,7 +22,7 @@
     const shSel = p.shackles.length>1 ? `<label class="opt"><span>Shackle</span><select data-opt="shackle">${p.shackles.map(s=>`<option>${esc(s)}</option>`).join('')}</select></label>` : (p.shackles.length===1 ? `<div class="opt static"><span>Shackle</span><b>${esc(p.shackles[0])}</b></div>` : '');
     const priceRange = p.min===p.max ? money(p.min) : `${money(p.min)} – ${money(p.max)}`;
     return `<article class="pcard pcard-${style}" data-pid="${p.id}" data-brand="${esc(p.vendor)}" data-body="${esc(p.body)}" data-use="${esc(p.use)}" data-keyings="${esc(p.keyings.join('|'))}" data-shackles="${esc(p.shackles.join('|'))}" data-min="${p.min}">
-      <div class="pcard-img"><img src="${esc(imgFor(p, st.color))}" alt="${esc(p.title)}" loading="lazy" width="300" height="300"><span class="kr-badge">Key retaining</span></div>
+      <a class="pcard-img" href="${esc(productHref(p))}" target="_blank" rel="noopener noreferrer" aria-label="View ${esc(p.title)} at lockcity.com"><img src="${esc(imgFor(p, st.color))}" alt="${esc(p.title)}" loading="lazy" width="300" height="300"><span class="kr-badge">Key retaining</span></a>
       <div class="pcard-body">
         <div class="pcard-brand">${esc(p.vendor)} &middot; ${esc(p.body)}</div>
         <h3 class="pcard-title"><a href="${esc(productHref(p))}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a></h3>
