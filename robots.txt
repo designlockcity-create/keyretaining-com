@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://keyretaining.com/sitemap.xml
