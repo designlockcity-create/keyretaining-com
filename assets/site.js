@@ -26,11 +26,12 @@
       <div class="pcard-body">
         <div class="pcard-brand">${esc(p.vendor)} &middot; ${esc(p.body)}</div>
         <h3 class="pcard-title"><a href="${esc(productHref(p))}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a></h3>
-        <ul class="pcard-specs"><li>${esc(p.width)} body</li><li>${esc(p.shackleMat)}</li>${p.shackles.length?`<li>${esc(p.shackles.join(' or '))} shackle</li>`:''}<li>${p.variants.length} option${p.variants.length>1?'s':''}</li></ul>
+        <div class="sku"></div>
+        <ul class="pcard-specs"><li>${esc(p.width)} body</li>${p.shackles.length?`<li>${esc(p.shackles.join(' or '))} shackle</li>`:''}</ul>
         ${swatches}
         <div class="opts">${keySel}${shSel}</div>
         <div class="pcard-buy">
-          <div class="price"><span class="price-now">${money(v.price)}</span><span class="price-range">${p.min===p.max?'':'from ' + priceRange.split(' – ')[0]}</span><span class="sku"></span></div>
+          <div class="price"><span class="price-now">${money(v.price)}</span><span class="price-range">${p.min===p.max?'':'from ' + priceRange.split(' – ')[0]}</span></div>
           <div class="buy-actions"><label class="qty"><span class="vh">Quantity</span><input type="number" min="1" max="999" value="1" inputmode="numeric"></label><button type="button" class="add-btn">Add to cart</button></div>
         </div>
         <a class="fallback" href="${esc(fallbackHref(v))}" target="_blank" rel="nofollow noopener noreferrer">Or add this option directly at lockcity.com</a>
