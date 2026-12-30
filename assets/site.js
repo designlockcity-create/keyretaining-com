@@ -21,7 +21,7 @@
     const keySel = p.keyings.length>1 ? `<label class="opt"><span>Keying</span><select data-opt="keying">${p.keyings.map(k=>`<option${k===st.keying?' selected':''}>${esc(k)}</option>`).join('')}</select></label>` : `<div class="opt static"><span>Keying</span><b>${esc(st.keying||'')}</b></div>`;
     const shSel = p.shackles.length>1 ? `<label class="opt"><span>Shackle</span><select data-opt="shackle">${p.shackles.map(s=>`<option>${esc(s)}</option>`).join('')}</select></label>` : (p.shackles.length===1 ? `<div class="opt static"><span>Shackle</span><b>${esc(p.shackles[0])}</b></div>` : '');
     const priceRange = p.min===p.max ? money(p.min) : `${money(p.min)} – ${money(p.max)}`;
-    return `<article class="pcard pcard-${style}" data-pid="${p.id}" data-brand="${esc(p.vendor)}" data-body="${esc(p.body)}" data-use="${esc(p.use)}" data-keyings="${esc(p.keyings.join('|'))}" data-shackles="${esc(p.shackles.join('|'))}" data-min="${p.min}">
+    return `<article class="pcard pcard-${style}" data-pid="${p.id}" data-brand="${esc(p.vendor)}" data-body="${esc(p.body)}" data-use="${esc(p.use.join('|'))}" data-keyings="${esc(p.keyings.join('|'))}" data-shackles="${esc(p.shackles.join('|'))}" data-min="${p.min}">
       <a class="pcard-img" href="${esc(productHref(p))}" target="_blank" rel="noopener noreferrer" aria-label="View ${esc(p.title)} at lockcity.com"><img src="${esc(imgFor(p, st.color))}" alt="${esc(p.title)}" loading="lazy" width="300" height="300"><span class="kr-badge">Key retaining</span></a>
       <div class="pcard-body">
         <div class="pcard-brand">${esc(p.vendor)} &middot; ${esc(p.body)}</div>
@@ -86,6 +86,7 @@
             let have;
             if (k==='keying') have = card.dataset.keyings.split('|');
             else if (k==='shackle') have = card.dataset.shackles.split('|').filter(Boolean);
+            else if (k==='use') have = card.dataset.use.split('|');
             else have = [card.dataset[k]];
             if (![...vals].some(v=>have.includes(v))) ok = false;
           }
